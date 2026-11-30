@@ -118,5 +118,8 @@ public class DeveloperController {
         return ResponseEntity.ok(newDeveloper);
     }
 
-    
+    @PatchMapping("/{id}")
+    public ResponseEntity<Developer> updateDeveloper(@PathVariable Long developerId, Map<String,Object> updatedValues){
+        return ResponseEntity.ok(developerService.updateDeveloper(developerId, updatedValues));
+    } 
 }

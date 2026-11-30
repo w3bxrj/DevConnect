@@ -19,12 +19,12 @@ public class DeveloperServiceImpl implements DeveloperService{
 
     // ConcurrentHashMap - Thread safe hashmap - safe for concurrent requests
 
-    private final Map<Long,Developer> developerStore = new ConcurrentHashMap<>()
+    private final Map<Long,Developer> developerStore = new ConcurrentHashMap<>();
     private final AtomicLong idCounter = new AtomicLong(1);
 
     @Override
     public List<Developer> getAllDevelopers() {
-        return new ArrayList<>(developerStore.values())
+        return new ArrayList<>(developerStore.values());
     }
 
     @Override
@@ -67,14 +67,20 @@ public class DeveloperServiceImpl implements DeveloperService{
     @Override
     public Developer replacDeveloper(Long developerId, Developer newDeveloper) {
         
-        if(!developerStore.containsKey(newDeveloper))
+        if(!developerStore.containsKey(developerId))
             return null;
         
         developerStore.remove(developerId);
         newDeveloper.setId(developerId);
         developerStore.put(developerId,newDeveloper);
-        
+
         return newDeveloper;
+    }
+
+    @Override
+    public Developer updateDeveloper(Long developerId, Map<String, Object> updateValues) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateDeveloper'");
     }
 
 }
