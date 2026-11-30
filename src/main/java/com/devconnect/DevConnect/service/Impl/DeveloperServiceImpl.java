@@ -65,10 +65,16 @@ public class DeveloperServiceImpl implements DeveloperService{
     }
 
     @Override
-    public Developer replacDeveloper(Long DeveloperID, Developer newDeveloper) {
+    public Developer replacDeveloper(Long developerId, Developer newDeveloper) {
         
         if(!developerStore.containsKey(newDeveloper))
-            
+            return null;
+        
+        developerStore.remove(developerId);
+        newDeveloper.setId(developerId);
+        developerStore.put(developerId,newDeveloper);
+        
+        return newDeveloper;
     }
 
 }
