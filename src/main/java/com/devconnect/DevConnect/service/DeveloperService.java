@@ -1,20 +1,21 @@
 package com.devconnect.DevConnect.service;
 
-import java.util.List;
 import com.devconnect.DevConnect.model.Developer;
+
+import java.util.List;
 import java.util.Map;
+
 public interface DeveloperService {
 
-    // Return all devs present in Dev Store
-    public List<Developer> getAllDevelopers();
+    List<Developer> getAllDevelopers();
 
-    public Developer getDevelopersByID(Long id);
+    Developer getDeveloperByID(Long developerId);
 
-    public List<Developer> getDevelopersBySkill(String skill);
+    List<Developer> getDevelopersBySkill(String skill);
 
-    public Developer addDeveloper(Developer newDeveloper);
+    Developer addDeveloper(Developer newDeveloper);
 
-    public Developer replacDeveloper(Long developerId, Developer newDeveloper);
+    Developer replaceDeveloper(Long developerId, Developer newDeveloper);
 
-    public Developer updateDeveloper(Long developerId, Map<String,Object> updateValues);
+    Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues);
 }
