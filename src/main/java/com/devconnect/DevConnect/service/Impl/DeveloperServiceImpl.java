@@ -6,6 +6,7 @@ import com.devconnect.DevConnect.service.DeveloperService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -61,6 +62,52 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues) {
-        return null;
+        Developer existingDeveloper = developerRepository.findById(developerId).orElse(null);
+        if (existingDeveloper == null || updatedValues == null) {
+            return null;
+        }
+
+        if (updatedValues.containsKey("name")) {
+            existingDeveloper.setName((String) updatedValues.get("name"));
+        }
+        if (updatedValues.containsKey("email")) {
+            existingDeveloper.setEmail((String) updatedValues.get("email"));
+        }
+        if (updatedValues.containsKey("phoneNumber")) {
+            existingDeveloper.setPhoneNumber((String) updatedValues.get("phoneNumber"));
+        }
+        if (updatedValues.containsKey("bio")) {
+            existingDeveloper.setBio((String) updatedValues.get("bio"));
+        }
+        if (updatedValues.containsKey("city")) {
+            existingDeveloper.setCity((String) updatedValues.get("city"));
+        }
+        if (updatedValues.containsKey("skills")) {
+            Object value = updatedValues.get("skills");
+            if (value instanceof List<?> rawList) {
+                List<String> updatedSkills = new ArrayList<>();
+                for (Object item : rawList) {
+                    if (item != null) {
+                        updatedSkills.add(item.toString());
+                    }
+                }
+                if (existingDeveloper.getSkills() != null) {
+                    existingDeveloper.getSkills().clear();
+                }
+                existingDeveloper.setSkills(updatedSkills);
+            }
+        }
+        if (updatedValues.containsKey("linkedInURL")) {
+            existingDeveloper.setLinkedInURL((String) updatedValues.get("linkedInURL"));
+        }
+        if (updatedValues.containsKey("githubInURL")) {
+            existingDeveloper.setGithubInURL((String) updatedValues.get("githubInURL"));
+        }
+        if (updatedValues.containsKey("yearsOfExperience")) {
+            Object value = updatedValues.get("yearsOfExperience");
+            existingDeveloper.setYearsOfExperience(value instanceof Number ? ((Number) value).doubleValue() : null);
+        }
+
+        return developerRepository.save(existingDeveloper);
     }
 }

@@ -70,6 +70,10 @@ public class DeveloperController {
     @PatchMapping("/{id}")
     public ResponseEntity<Developer> updateDeveloper(@PathVariable("id") Long developerId,
                                                      @RequestBody Map<String, Object> updatedValues) {
-        return ResponseEntity.ok(developerService.updateDeveloper(developerId, updatedValues));
+        Developer updatedDeveloper = developerService.updateDeveloper(developerId, updatedValues);
+        if (updatedDeveloper == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.ok(updatedDeveloper);
     }
 }
