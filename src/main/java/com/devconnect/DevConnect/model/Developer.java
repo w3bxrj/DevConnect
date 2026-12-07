@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "developers")
 public class Developer {
@@ -58,6 +60,11 @@ public class Developer {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    // one to many with projects
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<Project> ownedProjects = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
