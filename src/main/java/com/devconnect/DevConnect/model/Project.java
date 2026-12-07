@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -98,6 +99,8 @@ public class Project {
         this.owner = owner;
     }
 
+    @ManyToOne(mappedBy = "project",fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<ProjectMember> members = new ArrayList<>();
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
