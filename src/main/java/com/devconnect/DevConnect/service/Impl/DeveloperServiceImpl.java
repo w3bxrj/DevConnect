@@ -46,12 +46,6 @@ public class DeveloperServiceImpl implements DeveloperService {
             return null;
         }
 
-        newDeveloper.addSkill("React");
-        newDeveloper.addSkill("Java");
-        newDeveloper.addSkill("JavaScript");
-        newDeveloper.addSkill("Python");
-        newDeveloper.addSkill("Numpy");
-
         return developerRepository.save(newDeveloper);
     }
 

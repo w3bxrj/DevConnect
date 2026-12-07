@@ -35,10 +35,14 @@ public class Developer {
 
     private String city;
 
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "developer_skills",
-            joinColumns = @JoinColumn(name = "developer_id"))
-    private List<String> skills;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "developer_skills", // JOIN Table name
+        joinColumns = @JoinColumn(name = "developer_id"), // Foreign Key pointing to this(Developer) entity
+        inverseJoinColumns = @JoinColumn(name = "skill_id") // Foreign Key pointing to the other(Skill) entity
+    )
+    
+    private List<Skill> skills;
 
     @Column(name = "linkedin_url",
             unique = true)
