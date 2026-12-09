@@ -6,7 +6,6 @@ import com.devconnect.DevConnect.service.DeveloperService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -75,21 +74,6 @@ public class DeveloperServiceImpl implements DeveloperService {
         }
         if (updatedValues.containsKey("city")) {
             existingDeveloper.setCity((String) updatedValues.get("city"));
-        }
-        if (updatedValues.containsKey("skills")) {
-            Object value = updatedValues.get("skills");
-            if (value instanceof List<?> rawList) {
-                List<String> updatedSkills = new ArrayList<>();
-                for (Object item : rawList) {
-                    if (item != null) {
-                        updatedSkills.add(item.toString());
-                    }
-                }
-                if (existingDeveloper.getSkills() != null) {
-                    existingDeveloper.getSkills().clear();
-                }
-                existingDeveloper.setSkills(updatedSkills);
-            }
         }
         if (updatedValues.containsKey("linkedInURL")) {
             existingDeveloper.setLinkedInURL((String) updatedValues.get("linkedInURL"));

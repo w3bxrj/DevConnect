@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.service.Impl;
 
 import com.devconnect.DevConnect.model.Project;
+import com.devconnect.DevConnect.model.ProjectStatus;
 import com.devconnect.DevConnect.service.ProjectService;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,7 @@ public class ProjectServiceImpl implements ProjectService {
             return developerProjects;
         }
         for (Project project : projectStore.values()) {
-            if (developerId.equals(project.getDeveloperId())) {
+            if (project.getOwner() != null && developerId.equals(project.getOwner().getDeveloperId())) {
                 developerProjects.add(project);
             }
         }
@@ -41,11 +42,11 @@ public class ProjectServiceImpl implements ProjectService {
         if (project == null) {
             return null;
         }
-        project.setId(idCounter.getAndIncrement());
+        project.setProjectId(idCounter.getAndIncrement());
         if (project.getCreatedAt() == null) {
             project.setCreatedAt(LocalDateTime.now());
         }
-        projectStore.put(project.getId(), project);
+        projectStore.put(project.getProjectId(), project);
         return project;
     }
 
@@ -55,7 +56,7 @@ public class ProjectServiceImpl implements ProjectService {
         if (existingProject == null || updatedProject == null) {
             return null;
         }
-        updatedProject.setId(projectId);
+        updatedProject.setProjectId(projectId);
         if (updatedProject.getCreatedAt() == null) {
             updatedProject.setCreatedAt(existingProject.getCreatedAt());
         }
@@ -71,38 +72,17 @@ public class ProjectServiceImpl implements ProjectService {
             return null;
         }
 
-        if (updates.containsKey("developerId")) {
-            Object value = updates.get("developerId");
-            existingProject.setDeveloperId(value instanceof Number ? ((Number) value).longValue() : null);
-        }
         if (updates.containsKey("title")) {
             existingProject.setTitle((String) updates.get("title"));
         }
         if (updates.containsKey("description")) {
             existingProject.setDescription((String) updates.get("description"));
         }
-        if (updates.containsKey("techStack")) {
-            Object value = updates.get("techStack");
-            if (value instanceof List<?> rawList) {
-                List<String> techStack = new ArrayList<>();
-                for (Object item : rawList) {
-                    if (item != null) {
-                        techStack.add(item.toString());
-                    }
-                }
-                existingProject.setTechStack(techStack);
-            } else if (value == null) {
-                existingProject.setTechStack(null);
-            }
-        }
-        if (updates.containsKey("githubUrl")) {
-            existingProject.setGithubUrl((String) updates.get("githubUrl"));
-        }
-        if (updates.containsKey("liveUrl")) {
-            existingProject.setLiveUrl((String) updates.get("liveUrl"));
-        }
         if (updates.containsKey("status")) {
-            existingProject.setStatus((String) updates.get("status"));
+            Object value = updates.get("status");
+            if (value instanceof String statusStr) {
+                existingProject.setStatus(ProjectStatus.valueOf(statusStr));
+            }
         }
 
         existingProject.setUpdatedAt(LocalDateTime.now());

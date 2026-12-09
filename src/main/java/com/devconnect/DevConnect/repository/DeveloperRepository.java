@@ -24,6 +24,7 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
 
     Optional<Developer> findByEmailOrPhoneNumber(String email, String phoneNumber);
 
-    @Query(value = "SELECT COUNT FROM developers WHERE email = :email OR phone_number = :phone_number", nativeQuery = true)
-    public boolean existsByEmailOrPhoneNumber(@Param("email") String email, @Param("phoneNumber") String phoneNumber);
+    @Query(value = "SELECT COUNT FROM developers WHERE " +
+            "email = :email OR phone_number = :phoneNumber", nativeQuery = true)
+    boolean existsByEmailOrPhoneNumber(@Param("email") String email, @Param("phoneNumber") String phoneNumber);
 }
