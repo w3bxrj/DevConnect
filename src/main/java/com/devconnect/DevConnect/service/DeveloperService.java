@@ -1,5 +1,7 @@
 package com.devconnect.DevConnect.service;
 
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.model.Developer;
 
 import java.util.List;
@@ -13,7 +15,7 @@ public interface DeveloperService {
 
     List<Developer> getDevelopersBySkill(String skill);
 
-    Developer addDeveloper(Developer newDeveloper);
+    DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
 
     Developer replaceDeveloper(Long developerId, Developer newDeveloper);
 
