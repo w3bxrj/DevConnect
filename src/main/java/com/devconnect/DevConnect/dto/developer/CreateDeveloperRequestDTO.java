@@ -2,6 +2,8 @@ package com.devconnect.DevConnect.dto.developer;
 
 import jakarta.validation.constraints.*;
 
+import java.util.List;
+
 public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
@@ -13,15 +15,15 @@ public class CreateDeveloperRequestDTO {
     private String email;
 
     @NotBlank(message = "Phone Number is required and must not be blank")
-    @Pattern(
-            regexp = "",
-            message = ""
-    )
     private String phoneNumber;
 
     @Size(max = 2000, message = "Bio must not exceed 2000 characters")
     @NotBlank
     private String bio;
+
+    private String city;
+
+    private List<String> skills;
 
     @NotNull(message = "Years of experience is required")
     @Min(value = 0, message = "Years of experience cannot be negative")
@@ -46,14 +48,18 @@ public class CreateDeveloperRequestDTO {
             String email,
             String phoneNumber,
             String bio,
+            String city,
+            List<String> skills,
             Integer yearsOfExperience,
             String gitHubUrl,
             String linkedInUrl) {
         this.name = name;
         this.email = email;
-        this.bio = bio;
-        this.yearsOfExperience = yearsOfExperience;
         this.phoneNumber = phoneNumber;
+        this.bio = bio;
+        this.city = city;
+        this.skills = skills;
+        this.yearsOfExperience = yearsOfExperience;
         this.gitHubUrl = gitHubUrl;
         this.linkedInUrl = linkedInUrl;
     }
@@ -88,6 +94,22 @@ public class CreateDeveloperRequestDTO {
 
     public void setBio(String bio) {
         this.bio = bio;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 
     public Integer getYearsOfExperience() {

@@ -18,13 +18,15 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
 
     Optional<Developer> findByPhoneNumber(String phoneNumber);
 
-    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s" +
-            " WHERE LOWER(s) = LOWER(:skillName)")
+    Optional<Developer> findByLinkedInURL(String linkedInURL);
+
+    Optional<Developer> findByGithubInURL(String githubInURL);
+
+    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s WHERE LOWER(s.name) = LOWER(:skillName)")
     List<Developer> findDevelopersBySkill(@Param("skillName") String skill);
 
     Optional<Developer> findByEmailOrPhoneNumber(String email, String phoneNumber);
 
-    @Query(value = "SELECT COUNT FROM developers WHERE " +
-            "email = :email OR phone_number = :phoneNumber", nativeQuery = true)
+    @Query(value = "SELECT COUNT(*) > 0 FROM developers WHERE email = :email OR phone_number = :phoneNumber", nativeQuery = true)
     boolean existsByEmailOrPhoneNumber(@Param("email") String email, @Param("phoneNumber") String phoneNumber);
 }
