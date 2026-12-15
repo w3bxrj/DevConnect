@@ -37,6 +37,7 @@ public class ProjectMember {
         this.joinedAt = LocalDateTime.now();
     }
 
+
     public ProjectMember() {}
 
     public Long getId() {

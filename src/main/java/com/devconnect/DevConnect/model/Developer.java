@@ -3,13 +3,23 @@ package com.devconnect.DevConnect.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Developer is a JPA entity mapped to the "developers" table.
+ * Hibernate will create/manage this table based on our annotations.
+ */
 @Entity
 @Table(name = "developers")
+//@IdClass(DeveloperId.class)
 public class Developer {
+
+//    @EmbeddedId
+//    private DeveloperId developerId;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,10 +48,10 @@ public class Developer {
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
-            name = "developer_skills",
-            joinColumns = @JoinColumn(name = "developer_id"),
+            name = "developer_skills", //Join Table Name
+            joinColumns = @JoinColumn(name = "developer_id"), //FK pointing to this(Developer) entity
             inverseJoinColumns = @JoinColumn(name = "skill_id")
-    )
+     )
     private List<Skill> skills;
 
     @Column(name = "linkedin_url",
@@ -51,6 +61,8 @@ public class Developer {
     @Column(name = "github_url",
             unique = true)
     private String githubInURL;
+
+    @Column(name = "years_of_experience")
     private Double yearsOfExperience;
 
     @Column(name = "created_at")
@@ -59,6 +71,7 @@ public class Developer {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    // One to Many with projects
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Project> ownedProjects = new ArrayList<>();
@@ -77,7 +90,8 @@ public class Developer {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public Developer() {
+
+    public Developer() { // Required by JPA — must have no-arg constructor
     }
 
     public Developer(Long developerId, String name, String email) {
@@ -97,6 +111,7 @@ public class Developer {
         createdAt = LocalDateTime.now();
     }
 
+    // ─── Getters and Setters ─────────────────────────────────────
     public Long getDeveloperId() {
         return developerId;
     }
@@ -133,13 +148,14 @@ public class Developer {
         return skills;
     }
 
+    // Is this method safe?
     public void setSkills(List<Skill> skills) {
         if (this.skills == null) {
             this.skills = new ArrayList<>();
         }
-        if (skills != null) {
-            this.skills.addAll(skills);
-        }
+
+        this.skills.addAll(skills);
+
     }
 
     public void addSkill(Skill skill) {

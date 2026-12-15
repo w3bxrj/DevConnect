@@ -19,6 +19,7 @@ public class Skill {
             unique = true)
     private String name;
 
+
     @Column(name = "category",
             nullable = false)
     private String category;

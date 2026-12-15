@@ -2,8 +2,6 @@ package com.devconnect.DevConnect.dto.developer;
 
 import jakarta.validation.constraints.*;
 
-import java.util.List;
-
 public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
@@ -15,21 +13,26 @@ public class CreateDeveloperRequestDTO {
     private String email;
 
     @NotBlank(message = "Phone Number is required and must not be blank")
+    @Pattern(
+            regexp = "",
+            message = ""
+    )
     private String phoneNumber;
 
     @Size(max = 2000, message = "Bio must not exceed 2000 characters")
     @NotBlank
     private String bio;
 
-    private String city;
-
-    private List<String> skills;
-
     @NotNull(message = "Years of experience is required")
     @Min(value = 0, message = "Years of experience cannot be negative")
     @Max(value = 60, message = "Years of experience cannot exceed 60")
-    private Integer yearsOfExperience;
+    private Double yearsOfExperience;
 
+    /**
+     * GitHub username must start with a letter or digit and may contain hyphens,
+     * but cannot start or end with a hyphen. Maximum 39 characters per GitHub rules.
+     * This field is optional.
+     */
     @Pattern(
             regexp = "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$",
             message = "GitHub username must be 1–39 characters and may only contain " +
@@ -40,7 +43,12 @@ public class CreateDeveloperRequestDTO {
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
 
+    // -------------------------------------------------------------------------
+    // Constructors
+    // -------------------------------------------------------------------------
+
     public CreateDeveloperRequestDTO() {
+        // Default constructor required by Jackson for JSON deserialization
     }
 
     public CreateDeveloperRequestDTO(
@@ -48,21 +56,18 @@ public class CreateDeveloperRequestDTO {
             String email,
             String phoneNumber,
             String bio,
-            String city,
-            List<String> skills,
-            Integer yearsOfExperience,
+            Double yearsOfExperience,
             String gitHubUrl,
             String linkedInUrl) {
         this.name = name;
         this.email = email;
-        this.phoneNumber = phoneNumber;
         this.bio = bio;
-        this.city = city;
-        this.skills = skills;
         this.yearsOfExperience = yearsOfExperience;
+        this.phoneNumber = phoneNumber;
         this.gitHubUrl = gitHubUrl;
         this.linkedInUrl = linkedInUrl;
     }
+
 
     public String getName() {
         return name;
@@ -96,27 +101,11 @@ public class CreateDeveloperRequestDTO {
         this.bio = bio;
     }
 
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public List<String> getSkills() {
-        return skills;
-    }
-
-    public void setSkills(List<String> skills) {
-        this.skills = skills;
-    }
-
-    public Integer getYearsOfExperience() {
+    public Double getYearsOfExperience() {
         return yearsOfExperience;
     }
 
-    public void setYearsOfExperience(Integer yearsOfExperience) {
+    public void setYearsOfExperience(Double yearsOfExperience) {
         this.yearsOfExperience = yearsOfExperience;
     }
 
