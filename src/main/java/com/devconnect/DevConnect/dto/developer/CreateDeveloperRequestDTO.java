@@ -14,8 +14,8 @@ public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Phone Number is required and must not be blank")
     @Pattern(
-            regexp = "",
-            message = ""
+            regexp = "^[+]?[0-9]{10,15}$",
+            message = "Phone number must be 10 to 15 digits"
     )
     private String phoneNumber;
 
