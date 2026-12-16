@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local-only docs ###
+PROJECT_GUIDE.md
+SpringBoot_Lab_01_Assignment.pdf
