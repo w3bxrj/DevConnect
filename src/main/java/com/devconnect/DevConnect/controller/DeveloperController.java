@@ -39,13 +39,7 @@ public class DeveloperController {
     // Path Variable
     @GetMapping("/{id}")
     public ResponseEntity<DeveloperResponseDTO> getDeveloperByID(@PathVariable Long id) {
-        DeveloperResponseDTO responseDTO = developerService.getDeveloperByID(id);
-
-        if (responseDTO == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok(responseDTO);
+        return ResponseEntity.ok(developerService.getDeveloperByID(id));
     }
 
     @GetMapping("/search")
@@ -66,11 +60,6 @@ public class DeveloperController {
     @PostMapping
     public ResponseEntity<DeveloperResponseDTO> addDeveloper(@Valid @RequestBody CreateDeveloperRequestDTO request) {
         DeveloperResponseDTO responseDTO = developerService.addDeveloper(request);
-
-        if (responseDTO == null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
     }
 

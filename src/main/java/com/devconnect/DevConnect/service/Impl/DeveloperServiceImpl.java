@@ -4,6 +4,8 @@ import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
+import com.devconnect.DevConnect.exception.DuplicateResourceException;
+import com.devconnect.DevConnect.exception.ResourceNotFoundException;
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.model.Skill;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
@@ -40,7 +42,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     public DeveloperResponseDTO getDeveloperByID(Long developerId) {
         return developerRepository.findById(developerId)
                 .map(DeveloperResponseDTO::from)
-                .orElse(null);
+                .orElseThrow(() -> new ResourceNotFoundException("Developer", "developerId", developerId));
     }
 
     @Override
@@ -58,9 +60,11 @@ public class DeveloperServiceImpl implements DeveloperService {
             return null;
         }
         // Duplicate Check
-        if (developerRepository.findByEmailOrPhoneNumber(requestDTO.getEmail(),
-                requestDTO.getPhoneNumber()).isPresent()) {
-            return null;
+        if (developerRepository.existsByEmail(requestDTO.getEmail())) {
+            throw new DuplicateResourceException("Developer", "Email", requestDTO.getEmail());
+        }
+        if (developerRepository.existsByPhoneNumber(requestDTO.getPhoneNumber())) {
+            throw new DuplicateResourceException("Developer", "Phone Number", requestDTO.getPhoneNumber());
         }
 
         Developer newDeveloper = new Developer();
