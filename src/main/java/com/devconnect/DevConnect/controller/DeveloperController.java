@@ -1,5 +1,6 @@
 package com.devconnect.DevConnect.controller;
 
+import com.devconnect.DevConnect.dto.PageResponseDTO;
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
@@ -9,8 +10,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/developers")
@@ -26,14 +25,14 @@ public class DeveloperController {
     }
 
     @GetMapping
-    public ResponseEntity<List<DeveloperResponseDTO>> getAllDevelopers() {
-        List<DeveloperResponseDTO> allDevelopers = developerService.getAllDevelopers();
-
-        if (allDevelopers == null || allDevelopers.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-
-        return ResponseEntity.ok(allDevelopers);
+    public ResponseEntity<PageResponseDTO<DeveloperResponseDTO>> getAllDevelopers(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "name") String sort,
+            @RequestParam(defaultValue = "asc") String order
+    ) {
+        PageResponseDTO<DeveloperResponseDTO> pageResponse = developerService.getAllDevelopers(page, size, sort, order);
+        return ResponseEntity.ok(pageResponse);
     }
 
     // Path Variable
@@ -43,14 +42,17 @@ public class DeveloperController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<DeveloperResponseDTO>> getDevelopersBySkill(
+    public ResponseEntity<PageResponseDTO<DeveloperResponseDTO>> getDevelopersBySkill(
             @RequestParam String skill,
-            @RequestParam(required = false) String name,
-            @RequestParam(defaultValue = "0") int count
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "name") String sort,
+            @RequestParam(defaultValue = "asc") String order
     ) {
-        List<DeveloperResponseDTO> developerWithSkills = developerService.getDevelopersBySkill(skill);
+        PageResponseDTO<DeveloperResponseDTO> developerWithSkills =
+                developerService.getDevelopersBySkill(skill, page, size, sort, order);
 
-        if (developerWithSkills == null || developerWithSkills.isEmpty()) {
+        if (developerWithSkills.getContent() == null || developerWithSkills.getContent().isEmpty()) {
             return ResponseEntity.noContent().build();
         }
 

@@ -1,5 +1,6 @@
 package com.devconnect.DevConnect.service.Impl;
 
+import com.devconnect.DevConnect.dto.PageResponseDTO;
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
@@ -12,6 +13,10 @@ import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.repository.SkillRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,6 +24,10 @@ import java.util.List;
 
 @Service
 public class DeveloperServiceImpl implements DeveloperService {
+
+    private static final int MAX_SIZE = 100;
+    private static final int DEFAULT_SIZE = 20;
+    private static final int DEFAULT_PAGE = 0;
 
     private final DeveloperRepository developerRepository;
     private final SkillRepository skillRepository;
@@ -30,11 +39,11 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     @Transactional
-    public List<DeveloperResponseDTO> getAllDevelopers() {
-        return developerRepository.findAll()
-                .stream()
-                .map(DeveloperResponseDTO::from)
-                .toList();
+    public PageResponseDTO<DeveloperResponseDTO> getAllDevelopers(int page, int size, String sort, String order) {
+        Pageable pageable = buildPageable(page, size, sort, order);
+        Page<DeveloperResponseDTO> responsePage = developerRepository.findAll(pageable)
+                .map(DeveloperResponseDTO::from);
+        return PageResponseDTO.of(responsePage);
     }
 
     @Override
@@ -47,11 +56,19 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     @Transactional
-    public List<DeveloperResponseDTO> getDevelopersBySkill(String skill) {
-        return developerRepository.findDevelopersBySkill(skill)
-                .stream()
-                .map(DeveloperResponseDTO::from)
-                .toList();
+    public PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(String skill, int page, int size, String sort, String order) {
+        Pageable pageable = buildPageable(page, size, sort, order);
+        Page<DeveloperResponseDTO> responsePage = developerRepository.findDevelopersBySkill(skill, pageable)
+                .map(DeveloperResponseDTO::from);
+        return PageResponseDTO.of(responsePage);
+    }
+
+    private Pageable buildPageable(int page, int size, String sort, String order) {
+        int safePage = Math.max(page, DEFAULT_PAGE);
+        int safeSize = size > MAX_SIZE ? MAX_SIZE : (size < 1 ? DEFAULT_SIZE : size);
+        String sortField = (sort == null || sort.isBlank()) ? "name" : sort;
+        Sort.Direction direction = "desc".equalsIgnoreCase(order) ? Sort.Direction.DESC : Sort.Direction.ASC;
+        return PageRequest.of(safePage, safeSize, Sort.by(direction, sortField));
     }
 
     @Override

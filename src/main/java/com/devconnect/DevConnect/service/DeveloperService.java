@@ -1,22 +1,21 @@
 package com.devconnect.DevConnect.service;
 
+import com.devconnect.DevConnect.dto.PageResponseDTO;
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 
-import java.util.List;
-
 public interface DeveloperService {
 
     /*
-    Returns all the developers present in the Developer Store
+    Returns paginated developers present in the Developer Store
      */
-    List<DeveloperResponseDTO> getAllDevelopers();
+    PageResponseDTO<DeveloperResponseDTO> getAllDevelopers(int page, int size, String sort, String order);
 
     DeveloperResponseDTO getDeveloperByID(Long developerId);
 
-    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
+    PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(String skill, int page, int size, String sort, String order);
 
     DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
 
